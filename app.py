@@ -44,8 +44,7 @@ else:
     if not _IS_TERMUX:
         try:
             import uvloop
-            if "uvloop" not in type(asyncio.get_event_loop_policy()).__module__:
-                uvloop.install()
+            uvloop.install()
         except Exception:
             pass
 
@@ -89,7 +88,6 @@ os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
 
-# Admin user (real user in users.json with is_admin=True)
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "devxyz").strip().lower()
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "SABBIR@#12AHMED")
 OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "SABBIR@#12AHMED")
@@ -458,7 +456,6 @@ def _make_session_token() -> str:
 
 
 def ensure_admin_user():
-    """Ensure the S9X admin user (devxyz / SABBIR@#12AHMED) exists."""
     with _DATA_LOCK:
         users = load_users()
         admin_hash = _hash_password(ADMIN_PASSWORD)
@@ -501,7 +498,6 @@ def load_users() -> dict:
                 data = json.load(f)
                 if not isinstance(data, dict):
                     data = {}
-                # Ensure schema
                 changed = False
                 for uname, rec in data.items():
                     if isinstance(rec, dict) and "saved_accounts" not in rec:
@@ -863,17 +859,11 @@ async def _verify_bots_in_guild(clan_id: str, region: str, account_ids: List[str
         pass
 
 
-# ==================== SQUAD LAUNCH (auto / saved / mixed) ====================
+# ==================== SQUAD LAUNCH ====================
 async def create_four_accounts(region: str, clan_id: str, count: int = 4,
                                source: str = "auto",
                                saved_accounts: Optional[List[dict]] = None,
                                owner_username: Optional[str] = None):
-    """
-    source:
-      'auto'  -> generate all accounts via S9X external API
-      'saved' -> use user's saved accounts only
-      'mixed' -> use up to N saved, generate the rest
-    """
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -960,7 +950,6 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4,
             _refund_user_credits(owner_username, count)
             return []
 
-        # Normalize
         normalized: List[dict] = []
         for a in accounts:
             uid = str(a.get("uid") or a.get("account_id") or "")
@@ -1017,7 +1006,6 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4,
         bot_state.create_meta["step"] = 3
         bot_state.create_meta["stage_text"] = "Joining guild & launching bots..."
 
-        # Try to join guild
         if str(clan_id).strip().isdigit():
             join_tasks = []
             join_targets = []
@@ -2151,7 +2139,6 @@ async def api_team_delete(request):
     if not group_id and not clan_id:
         return aiohttp.web.json_response({"ok": False, "error": "group_id or clan_id required"})
 
-    # Ownership check for non-admin
     allowed_clans = None
     if not is_adm:
         if not s:

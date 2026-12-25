@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>S9X GAMER GLORY — Panel</title>
+<link rel="icon" href="https://i.ibb.co.com/RTNhxDR0/IMG-20261224-191655-243.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#070807;--card:rgba(255,255,255,.058);--card2:rgba(255,255,255,.025);
+  --border:rgba(255,255,255,.11);--border2:rgba(255,255,255,.18);
+  --gold:#e2c06d;--gold2:#ebd086;--green:#34d399;--green2:#6ee7b7;
+  --red:#f87171;--text:#eae6da;--dim:#9ca3a0;--muted:#6b7280;
+  --violet:#a887ff;--pink:#c786ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(ellipse 68% 44% at 14% 4%,rgba(226,192,109,.13),transparent 55%),
+             radial-gradient(ellipse 56% 40% at 88% 12%,rgba(52,211,153,.10),transparent 55%),
+             linear-gradient(155deg,#070807 0%,#0d0e0b 52%,#080908 100%);
+  background-attachment:fixed;color:var(--text);padding-bottom:80px;
+}
+.glass{background:linear-gradient(155deg,rgba(255,255,255,.058),rgba(255,255,255,.018));
+  -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);
+  border:1px solid var(--border);
+  box-shadow:0 20px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.11);}
+
+/* LOGIN */
+#authView{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:radial-gradient(ellipse at 50% 42%,rgba(226,192,109,.16),transparent 44%),rgba(5,7,5,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow-y:auto}
+.auth-wrap{width:100%;max-width:420px}
+.auth-card{border-radius:22px;padding:28px 24px;position:relative;overflow:hidden;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+.auth-card::before{content:"";position:absolute;top:0;left:15%;right:15%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--green),transparent)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.auth-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.auth-logo{width:52px;height:52px;border-radius:14px;background:#080706;overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 0 26px rgba(226,192,109,.2);flex-shrink:0}
+.auth-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.auth-title{font-family:Orbitron,sans-serif;font-size:16px;font-weight:900;letter-spacing:1.6px;
+  color:#fffbf4;background:linear-gradient(90deg,#e2c06d,#34d399);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.auth-sub{font-size:9.5px;color:var(--dim);letter-spacing:1.4px;text-transform:uppercase;font-weight:700;margin-top:3px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);margin-bottom:16px}
+.auth-tab{padding:10px;border-radius:9px;text-align:center;font-size:11.5px;font-weight:800;
+  letter-spacing:.5px;cursor:pointer;color:var(--dim);text-transform:uppercase;transition:.2s}
+.auth-tab.active{background:linear-gradient(135deg,var(--gold),#c9a24f);color:#14120b;
+  box-shadow:0 4px 14px rgba(226,192,109,.3)}
+.a-field{margin-bottom:12px}
+.a-field label{display:block;font-size:10px;color:var(--dim);font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:6px}
+.a-input{position:relative}
+.a-input input{width:100%;height:44px;padding:0 42px 0 42px;border-radius:11px;
+  background:rgba(12,9,6,.7);border:1px solid var(--border2);color:var(--text);
+  font-size:13.5px;font-weight:600;outline:none;font-family:inherit}
+.a-input input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,192,109,.11)}
+.a-input input::placeholder{color:var(--muted);font-weight:500}
+.a-input .lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.a-input .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;
+  border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.a-input .eye:hover{background:rgba(226,192,109,.1);color:var(--gold)}
+.a-btn{width:100%;height:46px;border:0;border-radius:11px;font-size:12px;font-weight:900;
+  letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;
+  background:linear-gradient(110deg,#80653b,#b09a59 40%,#d3c580);
+  color:#21180d;box-shadow:0 9px 28px rgba(187,154,76,.25);transition:.2s;
+  font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.a-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 32px rgba(187,154,76,.36)}
+.a-btn:disabled{opacity:.6;cursor:not-allowed}
+.a-err{min-height:16px;text-align:center;margin-top:10px;color:var(--red);font-size:11.5px;font-weight:700}
+.a-tg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;
+  border-radius:11px;background:rgba(56,189,248,.11);border:1px solid rgba(56,189,248,.32);
+  color:#38bdf8;font-weight:800;font-size:12px;text-decoration:none;margin-top:14px;transition:.2s}
+.a-tg:hover{background:rgba(56,189,248,.18);transform:translateY(-1px)}
+
+/* MAIN */
+#mainView{display:none}
+.topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  background:rgba(15,16,12,.82)}
+.tb-left{display:flex;align-items:center;gap:10px;min-width:0}
+.tb-logo{width:38px;height:38px;border-radius:11px;background:#080706;overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 0 22px rgba(226,192,109,.18);flex-shrink:0}
+.tb-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.tb-brand{font-family:Orbitron,sans-serif;font-size:14px;font-weight:900;letter-spacing:1.2px;
+  background:linear-gradient(90deg,#e2c06d,#34d399);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;line-height:1.1}
+.tb-sub{font-size:8.5px;color:var(--dim);letter-spacing:1.2px;text-transform:uppercase;
+  font-weight:700;margin-top:2px;display:flex;align-items:center;gap:5px}
+.tb-sub .dot{width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.tb-right{display:flex;align-items:center;gap:7px}
+.tb-chip{padding:6px 11px;border-radius:100px;background:rgba(226,192,109,.13);
+  border:1px solid rgba(226,192,109,.3);color:var(--gold2);font-size:11px;font-weight:800;
+  display:flex;align-items:center;gap:5px}
+.tb-chip b{font-family:'JetBrains Mono',monospace;font-size:12px}
+.tb-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.055);
+  border:1px solid var(--border);color:var(--text);display:inline-flex;align-items:center;
+  justify-content:center;cursor:pointer;font-size:13px;transition:.2s}
+.tb-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.shell{max-width:680px;margin:0 auto;padding:16px}
+
+/* TABS */
+.tabs-nav{display:flex;gap:5px;padding:5px;margin-bottom:14px;border-radius:14px;
+  overflow-x:auto;scrollbar-width:none;background:rgba(15,19,26,.6);
+  border:1px solid var(--border);backdrop-filter:blur(18px)}
+.tabs-nav::-webkit-scrollbar{display:none}
+.tabs-nav button{flex:0 0 auto;padding:9px 14px;border-radius:9px;border:0;
+  background:transparent;color:var(--dim);font-size:11px;font-weight:800;
+  letter-spacing:.5px;cursor:pointer;display:inline-flex;align-items:center;
+  gap:6px;font-family:inherit;transition:.2s;text-transform:uppercase;white-space:nowrap}
+.tabs-nav button i{font-size:11px}
+.tabs-nav button:hover{color:var(--text)}
+.tabs-nav button.active{background:linear-gradient(100deg,rgba(226,192,109,.2),rgba(52,211,153,.14));
+  color:var(--gold2);box-shadow:inset 2px 0 var(--gold),0 0 18px rgba(226,192,109,.06)}
+
+.tab-section{display:none;animation:fadeIn .3s}
+.tab-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* CARD */
+.card{padding:16px;border-radius:16px;margin-bottom:13px;
+  background:linear-gradient(155deg,rgba(255,255,255,.058),rgba(255,255,255,.018));
+  border:1px solid var(--border);backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:0 20px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.11)}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-ic{width:34px;height:34px;border-radius:10px;background:rgba(226,192,109,.14);
+  border:1px solid rgba(226,192,109,.24);color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.card-title{font-size:13px;font-weight:800;color:#fffbf4;letter-spacing:.3px;flex:1}
+.card-note{font-size:11px;color:var(--dim);line-height:1.5;margin-bottom:12px;
+  padding:10px 12px;border-radius:10px;background:rgba(226,192,109,.065);
+  border:1px solid rgba(226,192,109,.16);display:flex;gap:8px}
+.card-note i{color:var(--gold2);margin-top:2px;flex-shrink:0}
+
+/* FIELDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10px;color:var(--dim);font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.field input,.field select{width:100%;height:44px;padding:0 13px;border-radius:11px;
+  background:rgba(12,9,6,.72);border:1px solid var(--border2);color:var(--text);
+  font-size:13.5px;font-weight:600;outline:none;font-family:inherit;transition:.2s}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,192,109,.11)}
+.field input::placeholder{color:var(--muted);font-weight:500}
+.field select{appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3a0' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+.field select option{background:#0c0906;color:var(--text)}
+
+/* BUTTONS */
+.btn{height:38px;padding:0 15px;border-radius:10px;font-size:11.5px;font-weight:800;
+  letter-spacing:.5px;cursor:pointer;font-family:inherit;transition:.2s;
+  border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);
+  display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:var(--gold);box-shadow:0 6px 18px rgba(226,192,109,.1)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:linear-gradient(110deg,#80653b,#b09a59 40%,#d3c580);
+  color:#21180d;border:0;box-shadow:0 9px 28px rgba(187,154,76,.25)}
+.btn.primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 32px rgba(187,154,76,.36)}
+.btn.emerald{background:linear-gradient(110deg,#065f46,#10b981 50%,#34d399);
+  color:#03130d;border:0;box-shadow:0 9px 28px rgba(52,211,153,.25)}
+.btn.danger{background:rgba(248,113,113,.13);border-color:rgba(248,113,113,.33);color:#fca5a5}
+.btn.violet{background:linear-gradient(110deg,#6b4db1,#9574e4,#b28be9);color:#fff;border:0}
+.btn.sm{height:30px;padding:0 10px;font-size:10px;border-radius:8px}
+.btn.full{width:100%;height:46px;font-size:12.5px;letter-spacing:1.2px}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}
+.stat{padding:13px 14px;border-radius:13px;background:linear-gradient(145deg,rgba(42,33,21,.85),rgba(22,17,11,.9));
+  border:1px solid rgba(229,214,166,.13);position:relative;overflow:hidden}
+.stat .lbl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;
+  font-weight:800;margin-bottom:5px}
+.stat .val{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:900;
+  background:linear-gradient(100deg,#e2c06d,#34d399);-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+.stat .val.w{background:linear-gradient(100deg,#fffbf4,#d8cfbc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* SOURCE PICKER */
+.src-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.src{padding:12px 8px;border-radius:12px;background:rgba(12,9,6,.6);
+  border:1.5px solid var(--border);cursor:pointer;text-align:center;transition:.22s}
+.src:hover{border-color:rgba(226,192,109,.32)}
+.src.sel{border-color:var(--gold);background:rgba(226,192,109,.11);
+  box-shadow:0 0 18px rgba(226,192,109,.16)}
+.src .ico{font-size:16px;color:var(--dim);margin-bottom:5px;display:block}
+.src.sel .ico{color:var(--gold2)}
+.src .t{font-size:11px;font-weight:900;color:var(--text);margin-bottom:2px}
+.src.sel .t{color:var(--gold2)}
+.src .s{font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+
+/* PROGRESS */
+.progress-box{background:rgba(12,9,6,.55);border:1px solid var(--border2);border-radius:13px;
+  padding:13px;margin-top:12px;display:none}
+.progress-box.show{display:block}
+.prog-row{display:flex;align-items:center;gap:13px;margin-bottom:10px}
+.prog-ring{position:relative;width:64px;height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.prog-ring.active::before{content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid rgba(226,192,109,.4);animation:ringPulse 1.6s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.08)}}
+.prog-ring svg{width:58px;height:58px;transform:rotate(-90deg);position:relative;z-index:1}
+.prog-ring .ring-bg{stroke:rgba(255,255,255,.12);stroke-width:5;fill:none}
+.prog-ring .ring-fg{stroke:var(--gold);stroke-width:5;fill:none;stroke-linecap:round;
+  stroke-dasharray:163.36;stroke-dashoffset:163.36;transition:stroke-dashoffset .45s}
+.prog-ring .ring-txt{position:absolute;text-align:center;line-height:1.05;z-index:2}
+.prog-ring .ring-frac{font-size:14px;font-weight:900;color:#fffbf4;font-family:'JetBrains Mono',monospace}
+.prog-ring .ring-lbl{font-size:7px;font-weight:800;color:var(--gold2);letter-spacing:.6px;text-transform:uppercase}
+.prog-text{flex:1;min-width:0}
+.prog-text .p-title{font-size:13px;font-weight:800;color:#fffbf4;margin-bottom:3px}
+.prog-text .p-sub{font-size:11px;color:var(--dim)}
+.bar-track{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--green),var(--gold));
+  background-size:200% 100%;border-radius:99px;transition:width .38s;
+  animation:shimmer 1.6s linear infinite}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.prog-logs{font:500 10px/1.5 'JetBrains Mono',monospace;color:var(--dim);
+  max-height:110px;overflow-y:auto;padding:7px 9px;border-radius:8px;
+  background:rgba(0,0,0,.32);margin-top:7px}
+.prog-logs>div{padding:1px 0}
+
+/* SAVED ACCOUNT */
+.acc-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;
+  background:rgba(12,9,6,.5);border:1px solid var(--border);margin-bottom:7px;transition:.2s}
+.acc-item:hover{background:rgba(86,84,73,.28);border-color:var(--border2)}
+.acc-num{width:28px;height:28px;border-radius:50%;background:rgba(226,192,109,.14);
+  border:1px solid rgba(226,192,109,.3);color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+  font-weight:900;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.acc-info{flex:1;min-width:0}
+.acc-uid{font-size:13px;font-weight:800;color:#fffbf4;
+  font-family:'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-meta{font-size:10.5px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* TEAM CARD */
+.team-card{padding:14px;border-radius:14px;margin-bottom:11px;
+  background:linear-gradient(145deg,rgba(42,33,21,.85),rgba(20,15,10,.92));
+  border:1px solid rgba(226,192,109,.18);
+  box-shadow:0 14px 34px rgba(0,0,0,.28);transition:.22s}
+.team-card:hover{border-color:rgba(226,192,109,.34);transform:translateY(-2px)}
+.tc-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.tc-title{font-size:14px;font-weight:900;color:var(--gold2);font-family:Orbitron,sans-serif;
+  letter-spacing:.5px;margin-bottom:3px}
+.tc-sub{font-size:11px;color:var(--dim);line-height:1.4}
+.tc-actions{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
+.tc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px;
+  padding:9px 11px;border-radius:10px;background:rgba(0,0,0,.32)}
+.tc-stat{text-align:center}
+.tc-stat .l{font-size:8.5px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.7px;font-weight:800;margin-bottom:3px}
+.tc-stat .v{font-size:13px;font-weight:900;color:#fffbf4;
+  font-family:'JetBrains Mono',monospace}
+.tc-stat .v.gold{color:var(--gold2)}
+.tc-stat .v.green{color:var(--green2)}
+.bot-line{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:9px;
+  background:rgba(0,0,0,.32);margin-bottom:5px;font-size:11.5px}
+.bot-line:last-child{margin-bottom:0}
+.bot-name{font-weight:800;font-family:'JetBrains Mono',monospace;color:#fffbf4;
+  flex-shrink:0;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bot-badge{padding:2px 7px;border-radius:6px;font-size:9px;font-weight:900;
+  letter-spacing:.3px;text-transform:uppercase;flex-shrink:0}
+.bot-badge.online{background:rgba(52,211,153,.16);color:var(--green2);border:1px solid rgba(52,211,153,.35)}
+.bot-badge.paused{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.bot-badge.match{background:rgba(168,135,255,.16);color:#c7afff;border:1px solid rgba(168,135,255,.35)}
+.bot-badge.search{background:rgba(75,216,208,.16);color:#8bd9dc;border:1px solid rgba(75,216,208,.35)}
+.bot-badge.off{background:rgba(248,113,113,.16);color:#fca5a5;border:1px solid rgba(248,113,113,.35)}
+.bot-meta{flex:1;color:var(--dim);font-size:10.5px;font-family:'JetBrains Mono',monospace}
+.bot-glory{color:var(--gold2);font-weight:900;font-family:'JetBrains Mono',monospace;
+  font-size:12px;flex-shrink:0}
+
+/* EMPTY */
+.empty{text-align:center;padding:30px 16px;color:var(--dim);font-size:12px;font-weight:600}
+.empty i{display:block;font-size:34px;color:rgba(226,192,109,.25);margin-bottom:10px}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:14px;right:14px;z-index:9999;display:flex;
+  flex-direction:column;gap:8px;max-width:340px}
+.toast{padding:11px 15px;border-radius:11px;background:rgba(31,24,16,.97);
+  border:1px solid var(--border2);color:#f3eddc;font-size:12px;font-weight:700;
+  box-shadow:0 14px 36px rgba(0,0,0,.4);backdrop-filter:blur(16px);
+  animation:slideIn .3s;line-height:1.4}
+.toast.success{border-color:rgba(52,211,153,.4);color:var(--green2)}
+.toast.error{border-color:rgba(248,113,113,.4);color:#fca5a5}
+.toast.warn{border-color:rgba(226,192,109,.4);color:var(--gold2)}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+
+/* MOBILE */
+@media(max-width:760px){
+  .shell{padding:12px}
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .g2,.g3{grid-template-columns:1fr;gap:8px}
+  .tc-stats{grid-template-columns:repeat(2,1fr)}
+  .src-row{grid-template-columns:1fr;gap:6px}
+  .src{padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left}
+  .src .ico{margin:0;font-size:16px}
+  .src .t{margin:0;font-size:11.5px}
+  .src .s{font-size:9px}
+  .auth-card{padding:24px 20px}
+  .topbar{padding:10px 12px}
+  .tb-brand{font-size:12px}
+  .tb-chip{padding:5px 9px;font-size:10.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- AUTH VIEW -->
+<div id="authView">
+  <div class="auth-wrap">
+    <div class="auth-card glass">
+      <div class="auth-head">
+        <div class="auth-logo"><img src="https://i.ibb.co.com/RTNhxDR0/IMG-20261224-191655-243.jpg" alt="S9X"></div>
+        <div>
+          <div class="auth-title">S9X GAMER GLORY</div>
+          <div class="auth-sub">Free Fire BR Rank Glory</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">Sign In</div>
+        <div class="auth-tab" id="tabSignup" onclick="switchAuth('signup')">Sign Up</div>
+      </div>
+
+      <div class="a-field">
+        <label>Username</label>
+        <div class="a-input">
+          <i class="fa-solid fa-user lead"></i>
+          <input id="aUser" placeholder="your username" autocomplete="username">
+        </div>
+      </div>
+
+      <div class="a-field">
+        <label>Password</label>
+        <div class="a-input">
+          <i class="fa-solid fa-lock lead"></i>
+          <input id="aPass" type="password" placeholder="your password" autocomplete="current-password">
+          <button type="button" class="eye" onclick="togglePass('aPass',this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+
+      <div class="a-field" id="aConfirmWrap" style="display:none">
+        <label>Confirm Password</label>
+        <div class="a-input">
+          <i class="fa-solid fa-shield-halved lead"></i>
+          <input id="aPass2" type="password" placeholder="confirm password">
+        </div>
+      </div>
+
+      <button class="a-btn" id="aSubmit" onclick="submitAuth()">
+        <i class="fa-solid fa-right-to-bracket"></i> <span id="aSubmitText">Sign In</span>
+      </button>
+
+      <div class="a-err" id="aErr"></div>
+
+      <a href="https://t.me/S9X_SABBIR" target="_blank" class="a-tg">
+        <i class="fa-brands fa-telegram"></i> Join Telegram — @S9X_SABBIR
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN VIEW -->
+<div id="mainView">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-logo"><img src="https://i.ibb.co.com/RTNhxDR0/IMG-20261224-191655-243.jpg" alt="S9X"></div>
+      <div>
+        <div class="tb-brand">S9X GLORY</div>
+        <div class="tb-sub"><span class="dot"></span><span id="tbUser">USER</span></div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-chip"><i class="fa-solid fa-coins"></i><b id="tbCredits">0</b></div>
+      <button class="tb-btn" onclick="doLogout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </div>
+
+  <div class="shell">
+    <!-- NOTICES -->
+    <div id="notices"></div>
+
+    <!-- TABS -->
+    <nav class="tabs-nav">
+      <button class="active" data-tab="launch" onclick="switchTab('launch')"><i class="fa-solid fa-rocket"></i> Launch</button>
+      <button data-tab="accounts" onclick="switchTab('accounts')"><i class="fa-solid fa-user-plus"></i> Accounts</button>
+      <button data-tab="teams" onclick="switchTab('teams')"><i class="fa-solid fa-users"></i> Teams</button>
+      <button data-tab="history" onclick="switchTab('history')"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+      <button data-tab="settings" onclick="switchTab('settings')"><i class="fa-solid fa-gear"></i> Settings</button>
+    </nav>
+
+    <!-- LAUNCH TAB -->
+    <div id="tab-launch" class="tab-section active">
+      <div class="stat-grid">
+        <div class="stat"><div class="lbl">Total Bots</div><div class="val" id="st-total">0</div></div>
+        <div class="stat"><div class="lbl">Online</div><div class="val" id="st-online">0</div></div>
+        <div class="stat"><div class="lbl">Glory</div><div class="val" id="st-glory">0</div></div>
+        <div class="stat"><div class="lbl">Matches</div><div class="val w" id="st-matches">0</div></div>
+        <div class="stat"><div class="lbl">Active</div><div class="val w" id="st-active">0</div></div>
+        <div class="stat"><div class="lbl">Uptime</div><div class="val w" id="st-uptime">0m</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-ic"><i class="fa-solid fa-rocket"></i></div>
+          <div class="card-title">Launch New Squad</div>
+        </div>
+
+        <div class="field">
+          <label>Guild ID</label>
+          <input id="guildId" placeholder="e.g. 3101807266" inputmode="numeric">
+        </div>
+
+        <div class="g2">
+          <div class="field">
+            <label>Region</label>
+            <select id="regionSel">
+              <option value="BD" selected>BD — Bangladesh</option>
+              <option value="IND">IND — India</option>
+              <option value="PK">PK — Pakistan</option>
+              <option value="SG">SG — Singapore</option>
+              <option value="ID">ID — Indonesia</option>
+              <option value="ME">ME — Middle East</option>
+              <option value="TH">TH — Thailand</option>
+              <option value="EU">EU — Europe</option>
+              <option value="US">US — USA</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Bot Count</label>
+            <select id="countSel">
+              <option value="4" selected>4 Bots</option>
+              <option value="3">3 Bots</option>
+              <option value="2">2 Bots</option>
+              <option value="1">1 Bot</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Account Source</label>
+          <div class="src-row">
+            <div class="src sel" data-src="auto" onclick="pickSource(this)">
+              <i class="fa-solid fa-wand-magic-sparkles ico"></i>
+              <div class="t">Auto</div>
+              <div class="s">Fresh SABBIR</div>
+            </div>
+            <div class="src" data-src="saved" onclick="pickSource(this)">
+              <i class="fa-solid fa-bookmark ico"></i>
+              <div class="t">Saved</div>
+              <div class="s">My accounts</div>
+            </div>
+            <div class="src" data-src="mixed" onclick="pickSource(this)">
+              <i class="fa-solid fa-shuffle ico"></i>
+              <div class="t">Mixed</div>
+              <div class="s">Saved + Auto</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="savedPicker" style="display:none;margin-bottom:12px">
+          <label style="display:block;font-size:10px;color:var(--dim);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Pick saved accounts to use</label>
+          <div id="savedPickerList"></div>
+        </div>
+
+        <button class="btn primary full" id="launchBtn" onclick="doLaunch()">
+          <i class="fa-solid fa-rocket"></i> Launch Squad
+        </button>
+
+        <div class="card-note" style="margin-top:12px;margin-bottom:0">
+          <i class="fa-solid fa-info-circle"></i>
+          <div>Each bot uses 1 credit. Auto mode generates fresh SABBIR accounts via S9X API. Saved mode uses your own added accounts. Mixed combines both.</div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="progress-box" id="progressBox">
+          <div class="prog-row">
+            <div class="prog-ring" id="progRing">
+              <svg viewBox="0 0 64 64">
+                <circle class="ring-bg" cx="32" cy="32" r="26"/>
+                <circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26"/>
+              </svg>
+              <div class="ring-txt">
+                <div class="ring-frac" id="ringFrac">0/4</div>
+                <div class="ring-lbl" id="ringLbl">Active</div>
+              </div>
+            </div>
+            <div class="prog-text">
+              <div class="p-title" id="progTitle">Starting...</div>
+              <div class="p-sub" id="progSub">Preparing launch</div>
+            </div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+          <div class="prog-logs" id="progLogs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNTS TAB -->
+    <div id="tab-accounts" class="tab-section">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-ic"><i class="fa-solid fa-plus"></i></div>
+          <div class="card-title">Add Account</div>
+        </div>
+        <div class="card-note">
+          <i class="fa-solid fa-info-circle"></i>
+          <div>Save UID + Password manually. Use it in Launch → Saved or Mixed mode.</div>
+        </div>
+        <div class="g2">
+          <div class="field">
+            <label>UID</label>
+            <input id="addUid" placeholder="e.g. 12345678" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input id="addPass" placeholder="account password">
+          </div>
+        </div>
+        <div class="g2">
+          <div class="field">
+            <label>Nickname (optional)</label>
+            <input id="addNick" placeholder="SABBIR_XXXX">
+          </div>
+          <div class="field">
+            <label>Region</label>
+            <select id="addRegion">
+              <option value="BD" selected>BD</option>
+              <option value="IND">IND</option>
+              <option value="PK">PK</option>
+              <option value="SG">SG</option>
+              <option value="ID">ID</option>
+              <option value="ME">ME</option>
+              <option value="TH">TH</option>
+              <option value="EU">EU</option>
+              <option value="US">US</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn emerald full" onclick="addAccount()">
+          <i class="fa-solid fa-floppy-disk"></i> Save Account
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-ic"><i class="fa-solid fa-bookmark"></i></div>
+          <div class="card-title">My Saved Accounts</div>
+          <span style="font-size:11px;color:var(--dim);font-family:'JetBrains Mono',monospace" id="accCount">0 / 20</span>
+        </div>
+        <div id="accList"><div class="empty"><i class="fa-solid fa-bookmark"></i>No saved accounts yet</div></div>
+      </div>
+    </div>
+
+    <!-- TEAMS TAB -->
+    <div id="tab-teams" class="tab-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px">
+        <div style="font-size:14px;font-weight:800;color:#fffbf4">Active Squads</div>
+        <button class="btn sm" onclick="loadTeams()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <div id="teamsList"><div class="empty"><i class="fa-solid fa-users"></i>No active squads. Launch a guild to start.</div></div>
+    </div>
+
+    <!-- HISTORY TAB -->
+    <div id="tab-history" class="tab-section">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-ic"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div class="card-title">My Launch History</div>
+        </div>
+        <div id="historyList"><div class="empty"><i class="fa-solid fa-clock-rotate-left"></i>No history yet</div></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div id="tab-settings" class="tab-section">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-ic"><i class="fa-solid fa-key"></i></div>
+          <div class="card-title">Change Password</div>
+        </div>
+        <div class="field">
+          <label>Current Password</label>
+          <input id="pwOld" type="password" placeholder="current password">
+        </div>
+        <div class="field">
+          <label>New Password</label>
+          <input id="pwNew" type="password" placeholder="new password (min 4 chars)">
+        </div>
+        <button class="btn primary full" onclick="changePassword()">
+          <i class="fa-solid fa-check"></i> Update Password
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-ic"><i class="fa-solid fa-ticket"></i></div>
+          <div class="card-title">Redeem Coupon</div>
+        </div>
+        <div class="field">
+          <label>Coupon Code</label>
+          <input id="cpCode" placeholder="S9X-XXXX-XXXX" style="text-transform:uppercase">
+        </div>
+        <button class="btn emerald full" onclick="redeemCoupon()">
+          <i class="fa-solid fa-gift"></i> Redeem
+        </button>
+      </div>
+
+      <a href="https://t.me/S9X_SABBIR" target="_blank" class="a-tg" style="margin-top:6px">
+        <i class="fa-brands fa-telegram"></i> Join Telegram — @S9X_SABBIR
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+const API = {
+  async req(u, o={}) {
+    const r = await fetch(u, {credentials:'same-origin', ...o,
+      headers:{'Content-Type':'application/json', ...(o.headers||{})}});
+    return r.json();
+  },
+  get(u){return this.req(u);},
+  post(u,b){return this.req(u,{method:'POST',body:JSON.stringify(b||{})});}
+};
+
+const S = {
+  user:null, isAdmin:false, savedAccounts:[], selectedUids:new Set(),
+  source:'auto', currentTab:'launch', pollTimer:null, launchPollTimer:null,
+  teamsBeforeLaunch:0, launching:false,
+};
+
+function toast(msg, type='info') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  document.getElementById('toastWrap').appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),320)},3500);
+}
+function esc(s){if(s==null)return '';return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ============ AUTH ============ */
+let authMode = 'login';
+function switchAuth(mode) {
+  authMode = mode;
+  const isSignup = mode==='signup';
+  document.getElementById('tabLogin').classList.toggle('active', !isSignup);
+  document.getElementById('tabSignup').classList.toggle('active', isSignup);
+  document.getElementById('aConfirmWrap').style.display = isSignup?'block':'none';
+  document.getElementById('aSubmitText').textContent = isSignup?'Sign Up':'Sign In';
+  document.getElementById('aErr').textContent = '';
+}
+function togglePass(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type==='password'?'text':'password';
+  btn.innerHTML = inp.type==='text'?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>';
+}
+
+async function submitAuth() {
+  const u = document.getElementById('aUser').value.trim().toLowerCase();
+  const p = document.getElementById('aPass').value;
+  const err = document.getElementById('aErr');
+  err.textContent = '';
+  if (!u || !p) { err.textContent = 'Enter username and password'; return; }
+
+  if (authMode==='signup') {
+    const p2 = document.getElementById('aPass2').value;
+    if (p !== p2) { err.textContent = 'Passwords do not match'; return; }
+    if (p.length < 4) { err.textContent = 'Password must be 4+ chars'; return; }
+    const btn = document.getElementById('aSubmit');
+    btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Creating...';
+    try {
+      const r = await API.post('/api/auth/register', {username:u, password:p});
+      if (!r.ok) { err.textContent = r.error||'Register failed'; btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-user-plus"></i> Sign Up'; return; }
+      const r2 = await API.post('/api/auth/login', {username:u, password:p});
+      if (r2.ok) { toast('Welcome!', 'success'); await checkAuth(); }
+      else { err.textContent = 'Login failed after signup'; }
+    } catch(e) { err.textContent = 'Network error'; }
+    finally { btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-user-plus"></i> <span id="aSubmitText">Sign Up</span>'; }
+    return;
+  }
+
+  const btn = document.getElementById('aSubmit');
+  btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Signing in...';
+  try {
+    const r = await API.post('/api/auth/login', {username:u, password:p});
+    if (!r.ok) { err.textContent = r.error||'Invalid credentials'; btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> <span id="aSubmitText">Sign In</span>'; return; }
+    toast('Welcome back!', 'success');
+    await checkAuth();
+  } catch(e) { err.textContent = 'Network error'; }
+  finally { btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> <span id="aSubmitText">Sign In</span>'; }
+}
+
+async function doLogout() {
+  await API.post('/api/auth/logout');
+  location.reload();
+}
+
+async function checkAuth() {
+  try {
+    const me = await API.get('/api/auth/me');
+    if (!me.ok) { showAuth(); return; }
+    S.user = me; S.isAdmin = !!me.is_admin;
+    document.getElementById('tbUser').textContent = (S.isAdmin?'ADMIN • ':'USER • ')+me.username;
+    document.getElementById('tbCredits').textContent = me.credits || 0;
+    document.getElementById('authView').style.display = 'none';
+    document.getElementById('mainView').style.display = 'block';
+    await loadSavedAccounts();
+    await loadNotices();
+    await refreshStats();
+    await loadTeams();
+    await loadHistory();
+    startPolling();
+  } catch(e) { showAuth(); }
+}
+
+function showAuth() {
+  document.getElementById('mainView').style.display = 'none';
+  document.getElementById('authView').style.display = 'flex';
+  if (S.pollTimer) {clearInterval(S.pollTimer); S.pollTimer=null;}
+}
+
+/* ============ TABS ============ */
+function switchTab(name) {
+  S.currentTab = name;
+  document.querySelectorAll('.tabs-nav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  document.querySelectorAll('.tab-section').forEach(s=>s.classList.toggle('active', s.id==='tab-'+name));
+  if (name==='teams') loadTeams();
+  if (name==='history') loadHistory();
+  if (name==='accounts') loadSavedAccounts();
+}
+
+/* ============ STATS ============ */
+async function refreshStats() {
+  try {
+    const d = await API.get('/api/stats');
+    document.getElementById('st-total').textContent = d.total_accounts||0;
+    document.getElementById('st-online').textContent = d.total_online||0;
+    document.getElementById('st-glory').textContent = d.total_glory||0;
+    document.getElementById('st-matches').textContent = d.total_matches||0;
+    document.getElementById('st-active').textContent = d.total_active_matches||0;
+    document.getElementById('st-uptime').textContent = (d.uptime_minutes||0)+'m';
+    renderProgress(d);
+  } catch(e) {}
+}
+
+function renderProgress(d) {
+  const box = document.getElementById('progressBox');
+  if (!d.creating && !(d.create_meta && d.create_meta.active)) {
+    if (!S.launching) box.classList.remove('show');
+    return;
+  }
+  box.classList.add('show');
+  const meta = d.create_meta||{};
+  const total = meta.total||4, done = meta.done||0;
+  const pct = total>0?done/total:0;
+  document.getElementById('ringFrac').textContent = done+'/'+total;
+  document.getElementById('ringFg').style.strokeDashoffset = String(163.36*(1-pct));
+  document.getElementById('barFill').style.width = (pct*100)+'%';
+  document.getElementById('progTitle').textContent = meta.stage_text||'Launching...';
+  document.getElementById('progSub').textContent = (meta.source||'auto').toUpperCase()+' · Region '+(meta.region||'BD');
+  document.getElementById('progRing').classList.add('active');
+  document.getElementById('ringLbl').textContent = 'Active';
+  const logs = d.create_progress||[];
+  document.getElementById('progLogs').innerHTML = logs.slice(-8).map(l=>`<div>· ${esc(l)}</div>`).join('');
+}
+
+function startPolling() {
+  if (S.pollTimer) clearInterval(S.pollTimer);
+  S.pollTimer = setInterval(async()=>{
+    if (document.visibilityState !== 'visible') return;
+    if (S.currentTab==='launch') await refreshStats();
+    if (S.currentTab==='teams') await loadTeams();
+  }, 3000);
+}
+
+/* ============ SAVED ACCOUNTS ============ */
+async function loadSavedAccounts() {
+  try {
+    const r = await API.get('/api/user/account/list');
+    if (!r.ok) return;
+    S.savedAccounts = r.accounts||[];
+    renderSavedAccounts();
+    renderSavedPicker();
+  } catch(e) {}
+}
+
+function renderSavedAccounts() {
+  const list = document.getElementById('accList');
+  document.getElementById('accCount').textContent = S.savedAccounts.length+' / 20';
+  if (!S.savedAccounts.length) { list.innerHTML = '<div class="empty"><i class="fa-solid fa-bookmark"></i>No saved accounts yet</div>'; return; }
+  list.innerHTML = S.savedAccounts.map((a,i)=>`
+    <div class="acc-item">
+      <div class="acc-num">${i+1}</div>
+      <div class="acc-info">
+        <div class="acc-uid">${esc(a.uid)}</div>
+        <div class="acc-meta">${esc(a.nickname||'—')} · ${esc(a.region||'BD')}</div>
+      </div>
+      <button class="btn sm danger" onclick="removeAccount('${esc(a.uid)}')"><i class="fa-solid fa-trash"></i></button>
+    </div>`).join('');
+}
+
+function renderSavedPicker() {
+  const list = document.getElementById('savedPickerList');
+  if (!S.savedAccounts.length) { list.innerHTML = '<div class="empty" style="padding:14px">No saved accounts yet. Add some in the Accounts tab.</div>'; return; }
+  list.innerHTML = S.savedAccounts.map(a=>`
+    <label class="acc-item" style="cursor:pointer">
+      <input type="checkbox" ${S.selectedUids.has(a.uid)?'checked':''} onchange="togglePick('${esc(a.uid)}')" style="width:18px;height:18px;accent-color:var(--gold)">
+      <div class="acc-info">
+        <div class="acc-uid">${esc(a.uid)}</div>
+        <div class="acc-meta">${esc(a.nickname||'—')} · ${esc(a.region||'BD')}</div>
+      </div>
+    </label>`).join('');
+}
+
+function togglePick(uid) {
+  if (S.selectedUids.has(uid)) S.selectedUids.delete(uid); else S.selectedUids.add(uid);
+}
+
+async function addAccount() {
+  const uid = document.getElementById('addUid').value.trim();
+  const pass = document.getElementById('addPass').value.trim();
+  const nick = document.getElementById('addNick').value.trim();
+  const region = document.getElementById('addRegion').value;
+  if (!uid || !pass) { toast('UID and password required', 'error'); return; }
+  try {
+    const r = await API.post('/api/user/account/add', {uid, password:pass, nickname:nick, region});
+    if (!r.ok) { toast(r.error||'Failed to save', 'error'); return; }
+    toast('Account saved!', 'success');
+    document.getElementById('addUid').value = '';
+    document.getElementById('addPass').value = '';
+    document.getElementById('addNick').value = '';
+    await loadSavedAccounts();
+  } catch(e) { toast('Network error', 'error'); }
+}
+
+async function removeAccount(uid) {
+  if (!confirm('Remove UID '+uid+'?')) return;
+  try {
+    const r = await API.post('/api/user/account/remove', {uid});
+    if (!r.ok) { toast(r.error||'Failed', 'error'); return; }
+    toast('Removed', 'success');
+    S.selectedUids.delete(uid);
+    await loadSavedAccounts();
+  } catch(e) { toast('Network error', 'error'); }
+}
+
+/* ============ LAUNCH ============ */
+function pickSource(el) {
+  document.querySelectorAll('.src').forEach(s=>s.classList.remove('sel'));
+  el.classList.add('sel');
+  S.source = el.dataset.src;
+  document.getElementById('savedPicker').style.display = S.source==='auto'?'none':'block';
+  if (S.source!=='auto') renderSavedPicker();
+}
+
+async function doLaunch() {
+  const guild = document.getElementById('guildId').value.trim();
+  const region = document.getElementById('regionSel').value;
+  const count = parseInt(document.getElementById('countSel').value, 10);
+  if (!guild || !/^\d+$/.test(guild)) { toast('Enter valid numeric Guild ID', 'error'); return; }
+  if (S.launching) { toast('Already launching...', 'warn'); return; }
+
+  const btn = document.getElementById('launchBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Launching...';
+  S.launching = true;
+
+  try {
+    // Snapshot team count before launch
+    const before = await API.get('/api/teams');
+    S.teamsBeforeLaunch = (before.teams||[]).length;
+
+    const payload = {clan_id:guild, region, count, source:S.source};
+    if (S.source !== 'auto') payload.selected_uids = Array.from(S.selectedUids);
+
+    const r = await API.post('/api/user/start_guild', payload);
+    if (!r.ok) {
+      toast(r.error||'Launch failed', 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Launch Squad';
+      S.launching = false;
+      return;
+    }
+    toast('Launch started — check progress', 'success');
+    document.getElementById('tbCredits').textContent = r.credits_left||0;
+    document.getElementById('progressBox').classList.add('show');
+
+    // Poll until done or timeout
+    const startTime = Date.now();
+    const checkDone = setInterval(async()=>{
+      try {
+        const st = await API.get('/api/stats');
+        renderProgress(st);
+        const after = (st.create_meta&&st.create_meta.active);
+        if (!after && !st.creating) {
+          clearInterval(checkDone);
+          // Check if teams increased
+          const teamsNow = await API.get('/api/teams');
+          const afterCount = (teamsNow.teams||[]).length;
+          if (afterCount > S.teamsBeforeLaunch) {
+            const newCount = afterCount - S.teamsBeforeLaunch;
+            toast(`Success! ${newCount} squad${newCount>1?'s':''} live`, 'success');
+          } else {
+            toast('Launch failed — credits refunded. Check logs.', 'error');
+          }
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Launch Squad';
+          S.launching = false;
+          await refreshStats();
+          await loadTeams();
+          await loadSavedAccounts();
+        }
+        if (Date.now() - startTime > 120000) {
+          clearInterval(checkDone);
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Launch Squad';
+          S.launching = false;
+          toast('Launch timed out', 'warn');
+        }
+      } catch(e){}
+    }, 1500);
+
+  } catch(e) {
+    toast('Network error', 'error');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Launch Squad';
+    S.launching = false;
+  }
+}
+
+/* ============ TEAMS ============ */
+async function loadTeams() {
+  try {
+    const r = await API.get('/api/teams');
+    if (!r.ok) return;
+    // Filter to user's teams (backend already filters on team action)
+    renderTeams(r.teams||[]);
+  } catch(e) {}
+}
+
+function renderTeams(teams) {
+  const list = document.getElementById('teamsList');
+  if (!teams.length) { list.innerHTML = '<div class="empty"><i class="fa-solid fa-users"></i>No active squads yet</div>'; return; }
+  list.innerHTML = teams.map(t=>renderTeamCard(t)).join('');
+}
+
+function renderTeamCard(t) {
+  const ci = t.clan_info||{};
+  const gid = t.group_id||'';
+  const bots = t.bots_live||[];
+  const badge = (st)=>{
+    const s = (st||'').toUpperCase();
+    if (s.includes('PAUSE')) return 'paused';
+    if (s.includes('MATCH')) return 'match';
+    if (s.includes('SEARCH')) return 'search';
+    if (s.includes('OFFLINE')||s.includes('ERROR')) return 'off';
+    return 'online';
+  };
+  return `
+    <div class="team-card">
+      <div class="tc-head">
+        <div style="flex:1;min-width:0">
+          <div class="tc-title">${esc(ci.clan_name||('Guild '+gid))}</div>
+          <div class="tc-sub">ID ${esc(ci.clan_id||'')} · ${esc(t.region||'BD')} · ${ci.member_count||0}/${ci.capacity||55} · Lv.${ci.level||1}</div>
+        </div>
+        <div class="tc-actions">
+          <button class="btn sm" onclick="teamAction('${esc(gid)}','toggle_pause')"><i class="fa-solid fa-pause"></i> Pause</button>
+          <button class="btn sm" onclick="teamAction('${esc(gid)}','restart')"><i class="fa-solid fa-rotate"></i> Restart</button>
+          <button class="btn sm danger" onclick="teamDelete('${esc(gid)}')"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+      <div class="tc-stats">
+        <div class="tc-stat"><div class="l">Weekly</div><div class="v gold">${ci.weekly_glory||0}</div></div>
+        <div class="tc-stat"><div class="l">Gained</div><div class="v green">+${ci.weekly_gained||0}</div></div>
+        <div class="tc-stat"><div class="l">Alive</div><div class="v">${t.alive_bots||0}/${bots.length}</div></div>
+        <div class="tc-stat"><div class="l">Time</div><div class="v">${t.uptime_minutes||0}m</div></div>
+      </div>
+      ${bots.map(b=>`
+        <div class="bot-line">
+          <span class="bot-name">${esc(b.nickname)}</span>
+          <span class="bot-badge ${badge(b.status)}">${esc(b.status||'—')}</span>
+          <span class="bot-meta">M:${b.matches_played||0} EXP:+${b.gained_exp||0}</span>
+          <span class="bot-glory">+${b.gained_glory||0}g</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+async function teamAction(gid, action) {
+  try {
+    const r = await API.post('/api/team/action', {group_id:gid, action});
+    if (!r.ok) { toast(r.error||'Failed','error'); return; }
+    toast('Action done', 'success');
+    await loadTeams();
+  } catch(e) { toast('Network error', 'error'); }
+}
+
+async function teamDelete(gid) {
+  if (!confirm('Delete this squad and stop all its bots?')) return;
+  try {
+    const r = await API.post('/api/team/delete', {group_id:gid});
+    if (!r.ok) { toast(r.error||'Failed', 'error'); return; }
+    toast('Squad deleted', 'success');
+    await loadTeams();
+  } catch(e) { toast('Network error', 'error'); }
+}
+
+/* ============ HISTORY ============ */
+async function loadHistory() {
+  try {
+    const r = await API.get('/api/user/history');
+    if (!r.ok) return;
+    const rows = r.history||[];
+    const list = document.getElementById('historyList');
+    if (!rows.length) { list.innerHTML = '<div class="empty"><i class="fa-solid fa-clock-rotate-left"></i>No history yet</div>'; return; }
+    list.innerHTML = rows.map(h=>{
+      const dt = h.at?new Date(h.at*1000).toLocaleString():'—';
+      return `<div class="acc-item">
+        <div class="acc-num">${h.count||0}</div>
+        <div class="acc-info">
+          <div class="acc-uid">Guild ${esc(h.clan_id||h.guild_id||'')}</div>
+          <div class="acc-meta">${esc(h.region||'BD')} · ${esc(h.source||'auto')} · ${dt}</div>
+        </div>
+      </div>`;
+    }).join('');
+  } catch(e) {}
+}
+
+/* ============ SETTINGS ============ */
+async function changePassword() {
+  const old_pw = document.getElementById('pwOld').value;
+  const new_pw = document.getElementById('pwNew').value;
+  if (!old_pw || !new_pw) { toast('Enter both passwords', 'error'); return; }
+  try {
+    const r = await API.post('/api/user/change_password', {old_password:old_pw, new_password:new_pw});
+    if (!r.ok) { toast(r.error||'Failed', 'error'); return; }
+    toast('Password updated', 'success');
+    document.getElementById('pwOld').value = '';
+    document.getElementById('pwNew').value = '';
+  } catch(e) { toast('Network error', 'error'); }
+}
+
+async function redeemCoupon() {
+  const code = document.getElementById('cpCode').value.trim();
+  if (!code) return;
+  try {
+    const r = await API.post('/api/user/redeem', {code});
+    if (!r.ok) { toast(r.error||'Invalid coupon', 'error'); return; }
+    toast(`+${r.credits_added} credits! Balance: ${r.new_balance}`, 'success');
+    document.getElementById('cpCode').value = '';
+    document.getElementById('tbCredits').textContent = r.new_balance;
+  } catch(e) { toast('Network error', 'error'); }
+}
+
+/* ============ NOTICES ============ */
+async function loadNotices() {
+  try {
+    const r = await API.get('/api/notices');
+    if (!r.ok) return;
+    const list = r.notices||[];
+    const box = document.getElementById('notices');
+    if (!list.length) { box.innerHTML=''; return; }
+    box.innerHTML = list.map(n=>`
+      <div class="card" style="border-left:4px solid var(--gold);padding:13px;margin-bottom:10px">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <i class="fa-solid fa-bullhorn" style="color:var(--gold2);font-size:14px;margin-top:2px"></i>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:12.5px;font-weight:900;color:var(--gold2);margin-bottom:3px">${esc(n.title)}</div>
+            <div style="font-size:11.5px;color:var(--text);opacity:.85;line-height:1.45">${esc(n.message)}</div>
+          </div>
+          <button onclick="this.parentElement.parentElement.remove()" style="background:none;border:0;color:var(--dim);cursor:pointer;font-size:16px;padding:0 4px">×</button>
+        </div>
+      </div>`).join('');
+  } catch(e) {}
+}
+
+/* ============ BOOT ============ */
+checkAuth();
+</script>
+</body>
+</html>

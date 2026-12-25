@@ -1442,16 +1442,35 @@ async def _fast_refresh_clan_for_uid(uid: str):
 bot_state.on_match_complete_cb = _fast_refresh_clan_for_uid
 
 
-# ==================== WEB HANDLERS ====================
-async def serve_index(request):
-    for path in (os.path.join(TEMPLATES_DIR, "index.html"), os.path.join(CURRENT_DIR, "index.html")):
+# ==================== WEB HANDLERS (HTML PAGES) ====================
+async def serve_dashboard(request):
+    for path in (os.path.join(TEMPLATES_DIR, "dashboard.html"), os.path.join(CURRENT_DIR, "dashboard.html")):
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>S9X GAMER GLORY</h1><p>index.html missing</p>",
-                                content_type="text/html")
+    return aiohttp.web.Response(
+        text="<h1>S9X GAMER GLORY</h1><p>dashboard.html missing</p>",
+        content_type="text/html",
+    )
 
 
+async def serve_admin(request):
+    for path in (os.path.join(TEMPLATES_DIR, "admin.html"), os.path.join(CURRENT_DIR, "admin.html")):
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                return aiohttp.web.Response(text=f.read(), content_type="text/html")
+    return aiohttp.web.Response(
+        text="<h1>S9X Admin</h1><p>admin.html missing</p>",
+        content_type="text/html",
+    )
+
+
+async def serve_index(request):
+    # Backward compat — redirect root to dashboard
+    return await serve_dashboard(request)
+
+
+# ==================== API HANDLERS ====================
 async def api_ping(request):
     return aiohttp.web.json_response({
         "pong": True,
@@ -2861,20 +2880,26 @@ async def _squad_watchdog_loop():
 def create_web_app() -> aiohttp.web.Application:
     app = aiohttp.web.Application()
 
-    app.router.add_get("/", serve_index)
-    app.router.add_get("/login", serve_index)
-    app.router.add_get("/dashboard", serve_index)
-    app.router.add_get("/index", serve_index)
+    # HTML pages
+    app.router.add_get("/", serve_dashboard)
+    app.router.add_get("/login", serve_dashboard)
+    app.router.add_get("/dashboard", serve_dashboard)
+    app.router.add_get("/index", serve_dashboard)
+    app.router.add_get("/admin-panel", serve_admin)
+    app.router.add_get("/admin-panel/", serve_admin)
+    app.router.add_get("/admin", serve_admin)
 
     if os.path.exists(ASSETS_DIR):
         app.router.add_static("/assets/", ASSETS_DIR, name="assets")
 
+    # Core / stats
     app.router.add_get("/api/ping", api_ping)
     app.router.add_get("/api/stats", api_stats)
     app.router.add_get("/api/state", api_state)
     app.router.add_get("/api/progress", api_progress)
     app.router.add_post("/api/logs/clear", api_logs_clear)
 
+    # Bot / squad control
     app.router.add_post("/api/create_team", api_create_team)
     app.router.add_post("/api/account/add", api_account_add)
     app.router.add_post("/api/account/delete", api_account_delete)
@@ -2888,10 +2913,13 @@ def create_web_app() -> aiohttp.web.Application:
     app.router.add_get("/api/clan/info", api_clan_info)
     app.router.add_post("/api/clan/reset_baseline", api_clan_reset_baseline)
 
+    # User auth
     app.router.add_post("/api/auth/register", api_register)
     app.router.add_post("/api/auth/login", api_login)
     app.router.add_post("/api/auth/logout", api_logout)
     app.router.add_get("/api/auth/me", api_me)
+
+    # User data
     app.router.add_post("/api/user/redeem", api_redeem)
     app.router.add_post("/api/user/start_guild", api_start_guild)
     app.router.add_post("/api/user/change_password", api_change_password)
@@ -2902,6 +2930,7 @@ def create_web_app() -> aiohttp.web.Application:
     app.router.add_post("/api/user/account/add", api_user_account_add)
     app.router.add_post("/api/user/account/remove", api_user_account_remove)
 
+    # Admin
     app.router.add_post("/api/admin/login", api_admin_login)
     app.router.add_post("/api/admin/coupon/create", api_admin_create_coupon)
     app.router.add_post("/api/admin/coupon/delete", api_admin_coupon_delete)
@@ -2942,6 +2971,8 @@ async def main():
 
     print_success(f"S9X GAMER GLORY live at http://{WEB_HOST}:{WEB_PORT}")
     print_info(f"Admin login: {ADMIN_USERNAME}  |  password in env ADMIN_PASSWORD")
+    print_info(f"Dashboard:  http://{WEB_HOST}:{WEB_PORT}/")
+    print_info(f"Admin Panel: http://{WEB_HOST}:{WEB_PORT}/admin-panel")
 
     try:
         await asyncio.Event().wait()
